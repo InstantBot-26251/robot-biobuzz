@@ -30,9 +30,9 @@ public class Red2ShootParkClose extends AutoFactory {
 
     private final Pose start = poseFactory.of(55.6115, 8.6476, -90);
     private final Pose shootSpot = poseFactory.of(55.6115, 19, -90);
-    private final Pose point2 = poseFactory.of(32.2827, 19, 90);
-    private final Pose point3 = poseFactory.of(32.28, 93.08, 90);
-    private final Pose point4 = poseFactory.of(13.6643, 93.0597, -179.9376);
+    private final Pose point2 = poseFactory.of(32.2827, 19, -90);
+    private final Pose point3 = poseFactory.of(32.28, 93.08, -90);
+    private final Pose point4 = poseFactory.of(13.6643, 93.0597, -180);
 
     public Path path1() {
         return Paths.line(start, shootSpot).constant(start);
@@ -65,7 +65,6 @@ public class Red2ShootParkClose extends AutoFactory {
                 robot.enableShooter(),
                 robot.followPath(path1()),
                 robot.aimAndShoot(),
-                robot.turnToHalfSpeed(Math.toDegrees(point2.heading())),
                 robot.followPath(path2()),
                 robot.followPath(park())
         );

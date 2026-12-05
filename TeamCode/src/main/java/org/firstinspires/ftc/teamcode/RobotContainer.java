@@ -252,15 +252,6 @@ public class RobotContainer extends Robot {
                 waitForTurn(headingDeg));
     }
 
-    public Command turnToHalfSpeed(double headingDeg) {
-        double target = Math.toRadians(headingDeg);
-        return Commands.race(
-                chassis.runEnd(
-                        () -> chassis.setDrivePowersFacing(0, 0, target, 0.5),
-                        chassis::stopFollower),
-                waitForTurn(headingDeg));
-    }
-
     public Command waitForTurn(double headingDeg) {
         double target = Math.toRadians(headingDeg);
         return Commands.race(
