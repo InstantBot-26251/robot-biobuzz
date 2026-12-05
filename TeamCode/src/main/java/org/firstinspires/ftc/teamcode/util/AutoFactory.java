@@ -26,7 +26,6 @@ public abstract class AutoFactory extends OpMode {
 
         robot = new RobotContainer(hardwareMap, telemetry, gamepad1, gamepad2);
         robot.autonomousInit();
-
         robot.setPose(startPose);
     }
 

@@ -133,6 +133,10 @@ public class Chassis extends SubsystemIF {
         setDrivePowers(forward, left, headingLockTurn(fieldHeading));
     }
 
+    public void setDrivePowersFacing(double forward, double left, double fieldHeading, double turnScale) {
+        setDrivePowers(forward, left, headingLockTurn(fieldHeading) * turnScale);
+    }
+
     public double headingLockTurn(double fieldHeading) {
         double error = TargetMath.normalizeAngle(fieldHeading - follower.pose().heading());
         lastAimError = error;

@@ -109,9 +109,11 @@ public class RobotContainer extends Robot {
 
     public void autonomousInit() {
         for(SubsystemIF s : subsystems) {
-            s.autonomousInit();
+            if (s != limelight) s.autonomousInit();
         }
 
+        // Autonomous shooting uses its fixed RPM and OTOS heading only.
+        shooter.setDistanceSupplier(() -> Double.NaN);
         shooter.setForcedFeedAllowed(false);
         shooter.setFixedAutoRpm(() -> AutoConstants.AUTO_SHOT_RPM);
         shooter.setExtraRpm(() -> AutoConstants.AUTO_RPM_OFFSET
@@ -139,7 +141,6 @@ public class RobotContainer extends Robot {
 
         gamepad1.getGamepadButton(GamepadKeys.Button.OPTIONS)
                         .whenPressed(chassis::resetHeading);
-
         gamepad2.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER).whenPressed(ShooterCommands.enableShooter(shooter))
                 .whenReleased(ShooterCommands.disableShooter(shooter));
         new Trigger(() -> gamepad2.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER) > 0.2)
@@ -190,7 +191,8 @@ public class RobotContainer extends Robot {
     }
 
     private boolean aimSteady() {
-        return aimLocked() && Math.abs(chassis.getAngularVelocity()) < Math.toRadians(AutoConstants.AIM_SETTLE_MAX_DEG_PER_SEC);
+        boolean headingReady = !teleop || aimLocked();
+        return headingReady && Math.abs(chassis.getAngularVelocity()) < Math.toRadians(AutoConstants.AIM_SETTLE_MAX_DEG_PER_SEC);
     }
 
     private boolean aimSettled() {
@@ -247,6 +249,15 @@ public class RobotContainer extends Robot {
                     Pose pose = chassis.getPose();
                     chassis.holdPose(new Pose(pose.x(), pose.y(), Math.toRadians(headingDeg)));
                 }, chassis),
+                waitForTurn(headingDeg));
+    }
+
+    public Command turnToHalfSpeed(double headingDeg) {
+        double target = Math.toRadians(headingDeg);
+        return Commands.race(
+                chassis.runEnd(
+                        () -> chassis.setDrivePowersFacing(0, 0, target, 0.5),
+                        chassis::stopFollower),
                 waitForTurn(headingDeg));
     }
 
@@ -343,7 +354,6 @@ public class RobotContainer extends Robot {
             hub.clearBulkCache();
         }
         chassis.periodic();
-        limelight.periodic();
         PanelsDrawing.update();
         telemetry.update();
     }
@@ -367,7 +377,6 @@ public class RobotContainer extends Robot {
             telemetry.addData("Ready To Shoot", readyToShoot());
         } else {
             telemetry.addData("Auto Step", autoStepText);
-            telemetry.addData("Auto Aim Error (deg)", limelight.getAimErrorDeg(chassis.getPose()));
         }
         telemetry.addData("Loop Time", timer.milliseconds());
         telemetry.update();

@@ -45,6 +45,7 @@ public class Limelight extends SubsystemIF {
     private boolean pipelineSearchDone = false;
     private final ElapsedTime pipelineTimer = new ElapsedTime();
     private boolean lastConnectedState = false;
+    private boolean active = false;
 
     public Limelight(Telemetry telemetry, HardwareMap hardwareMap, Chassis chassis) {
         this.telemetry = telemetry;
@@ -68,6 +69,7 @@ public class Limelight extends SubsystemIF {
     }
 
     private void start(boolean fieldLocalized) {
+        active = true;
         this.fieldLocalized = fieldLocalized;
         tracker.reset(Alliance.getCurrent(), fieldLocalized);
         if (limelight == null) return;
@@ -100,6 +102,7 @@ public class Limelight extends SubsystemIF {
     }
 
     public void stop() {
+        active = false;
         if (limelight != null) limelight.stop();
     }
 
@@ -154,6 +157,7 @@ public class Limelight extends SubsystemIF {
 
     @Override
     public void periodic() {
+        if (!active) return;
         String raw = "no Limelight device";
         if (limelight != null) {
             LLResult result = limelight.getLatestResult();

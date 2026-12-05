@@ -65,6 +65,7 @@ public class Red2ShootParkClose extends AutoFactory {
                 robot.enableShooter(),
                 robot.followPath(path1()),
                 robot.aimAndShoot(),
+                robot.turnToHalfSpeed(Math.toDegrees(point2.heading())),
                 robot.followPath(path2()),
                 robot.followPath(park())
         );
