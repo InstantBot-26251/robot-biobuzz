@@ -46,6 +46,9 @@ public class ShooterConstants {
     public static double VOLLEY_MAX_EXTRA_POWER = 0.05;
     public static double MANUAL_TRIM_STEP_RPM = 100;
     public enum VelocitySource { RIGHT, LEFT, AVERAGE }
+    public static double gatePositionUp = 0;
+    public static double gatePositionDown = 1;
+
     public static double toTicksPerSec(double rpm) {
         return (rpm / 60) * TICKS_PER_REVOLUTION;
     }

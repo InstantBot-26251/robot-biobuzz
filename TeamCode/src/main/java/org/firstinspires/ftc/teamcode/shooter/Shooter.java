@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
@@ -42,9 +43,12 @@ public class Shooter extends SubsystemIF {
     private final  HardwareMap hardwareMap;
     private DcMotorEx rightShooterMotor;
     private DcMotorEx leftShooterMotor;
-    private CRServo rightIntakeServo;
-    private CRServo leftIntakeServo;
+    private CRServo transferServo;
+    private Servo leftGateServo;
+    private Servo rightGateServo;
     private VoltageSensor voltageSensor;
+    private double leftGatePosition;
+    private double rightGatePosition;
 
     private Mode mode = Mode.OFF;
     private double manualRpm = DEFAULT_RPM;
@@ -88,10 +92,12 @@ public class Shooter extends SubsystemIF {
         this.telemetry = telemetry;
         this.hardwareMap = hardwareMap;
 
+        rightGatePosition = gatePositionDown;
+        leftGatePosition = gatePositionDown;
+
         rightShooterMotor = hardwareMap.get(DcMotorEx.class, "rightShooterMotor");
         leftShooterMotor = hardwareMap.get(DcMotorEx.class, "leftShooterMotor");
-        rightIntakeServo = hardwareMap.get(CRServo.class, "rightShooterServo");
-        leftIntakeServo = hardwareMap.get(CRServo.class, "leftShooterServo");
+        transferServo = hardwareMap.get(CRServo.class, "transferServo");
         voltageSensor = hardwareMap.voltageSensor.iterator().next();
         voltage = voltageSensor.getVoltage();
         smoothedVoltage = voltage;
@@ -132,8 +138,9 @@ public class Shooter extends SubsystemIF {
     }
 
     public void setUpServos() {
-        rightIntakeServo.setDirection(DcMotorSimple.Direction.FORWARD);
-        leftIntakeServo.setDirection(DcMotorSimple.Direction.REVERSE);
+        transferServo.setDirection(DcMotorSimple.Direction.FORWARD);
+        rightGateServo.setDirection(Servo.Direction.FORWARD);
+        leftGateServo.setDirection(Servo.Direction.FORWARD);
     }
 
     public void setFeedPermission(BooleanSupplier feedPermission) {
@@ -213,10 +220,20 @@ public class Shooter extends SubsystemIF {
         feedRequested = true;
     }
 
+    public void openGate() {
+        leftGatePosition = gatePositionUp;
+        rightGatePosition = gatePositionUp;
+    }
+
     public void stopShooter() {
         mode = Mode.OFF;
         feedRequested = false;
         feedOverride = false;
+    }
+
+    public void closeGate() {
+        leftGatePosition = gatePositionDown;
+        rightGatePosition = gatePositionDown;
     }
 
     public void stopServos() {
@@ -326,6 +343,9 @@ public class Shooter extends SubsystemIF {
         double dt = Math.min(loopTimer.seconds(), 0.1);
         loopTimer.reset();
 
+        rightGatePosition = gatePositionDown;
+        leftGatePosition = gatePositionDown;
+
         double raw = readRpm();
         double alpha = Math.max(0, Math.min(0.95, VELOCITY_FILTER));
         measuredRpm = alpha * measuredRpm + (1 - alpha) * raw;
@@ -416,8 +436,7 @@ public class Shooter extends SubsystemIF {
         }
         if (feeding && !feedForced) feedRequestTimer.reset();
         double servoPower = feeding ? (feedLatched ? VOLLEY_SERVO_POWER : SERVO_POWER) : 0;
-        rightIntakeServo.setPower(servoPower);
-        leftIntakeServo.setPower(servoPower);
+        transferServo.setPower(servoPower);
 
         telemetry.addLine();
         telemetry.addData("Shooter Mode", fixedRpmHeld ? "FIXED RPM (left trigger)" : mode + (mode == Mode.AUTO ? (usingDistance ? " (Limelight)" : " (DEFAULT_RPM)") : ""));
