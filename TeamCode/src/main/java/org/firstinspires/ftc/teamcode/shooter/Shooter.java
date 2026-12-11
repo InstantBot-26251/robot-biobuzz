@@ -95,6 +95,8 @@ public class Shooter extends SubsystemIF {
         rightGatePosition = gatePositionDown;
         leftGatePosition = gatePositionDown;
 
+        rightGateServo = hardwareMap.get(Servo.class, "rightGateServo");
+        leftGateServo = hardwareMap.get(Servo.class, "leftGateServo");
         rightShooterMotor = hardwareMap.get(DcMotorEx.class, "rightShooterMotor");
         leftShooterMotor = hardwareMap.get(DcMotorEx.class, "leftShooterMotor");
         transferServo = hardwareMap.get(CRServo.class, "transferServo");
