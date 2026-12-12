@@ -23,6 +23,7 @@ public class ShooterCommands {
         return Commands.runOnce(shooter::stopServos, shooter);
     }
 
+<<<<<<< Updated upstream
      public static Command shootOverhand(Shooter shooter) {
         Command fire = Commands.sequence(
                 Commands.runOnce(shooter::startUpServos),
@@ -46,6 +47,31 @@ public class ShooterCommands {
                  new ConditionalCommand(fire, stopIfNotReady, shooter::atTargetVelocity)
          );
      }
+=======
+    public static Command shootOverhand(Shooter shooter) {
+        Command fire = Commands.sequence(
+                Commands.runOnce(shooter::startUpServos, shooter),
+                Commands.waitMillis(OVERHAND_SHOOT_TIME),
+                Commands.runOnce(shooter::stopShooter, shooter)
+        );
+
+        Command stopIfNotReady = Commands.runOnce(shooter::stopShooter, shooter);
+
+        return Commands.sequence(
+                Commands.runOnce(() -> {
+                    shooter.setFixedAutoRpm(() -> SHOOTER_OVERHAND_RPM);
+                    if (shooter.getMode() == Shooter.Mode.OFF) {
+                        shooter.enableShooter();
+                    }
+                }, shooter),
+                Commands.race(
+                        Commands.waitUntil(shooter::atTargetVelocity),
+                        Commands.waitMillis(5000)
+                ),
+                new ConditionalCommand(fire, stopIfNotReady, shooter::atTargetVelocity)
+        );
+    }
+>>>>>>> Stashed changes
 
     public static Command shoot(Shooter shooter) {
         return Commands.runOnce(() -> {
