@@ -11,7 +11,7 @@ import com.seattlesolvers.solverslib.command.Commands;
 import org.firstinspires.ftc.teamcode.opmodes.Alliance;
 import org.firstinspires.ftc.teamcode.util.AutoFactory;
 
-@Autonomous(name = "Blue Alliance Close SP-C1")
+@Autonomous(name = "Blue Alliance Close SP Under-C1")
 public class Blue2ShootParkCloseUnderhand extends AutoFactory {
 
     @Override

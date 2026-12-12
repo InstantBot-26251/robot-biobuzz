@@ -283,7 +283,7 @@ public class RobotContainer extends Robot {
                 chassis::stopFollower);
     }
 
-    public Command overShoot() {
+    public Command overhandShoot() {
         return ShooterCommands.shootOverhand(shooter);
     }
 

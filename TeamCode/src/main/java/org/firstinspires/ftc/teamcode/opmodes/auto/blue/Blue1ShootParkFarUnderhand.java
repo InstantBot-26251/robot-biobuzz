@@ -11,7 +11,7 @@ import com.seattlesolvers.solverslib.command.Commands;
 import org.firstinspires.ftc.teamcode.opmodes.Alliance;
 import org.firstinspires.ftc.teamcode.util.AutoFactory;
 
-@Autonomous(name = "Blue Alliance Far SP-C1")
+@Autonomous(name = "Blue Alliance Far SP Under-C1")
 public class Blue1ShootParkFarUnderhand extends AutoFactory {
 
     @Override

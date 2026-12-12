@@ -63,7 +63,7 @@ public class Red3ShootParkFarOverhand extends AutoFactory {
     protected Command createAutoSequence() {
         return Commands.sequence(
                 robot.enableShooter(),
-                robot.aimAndShoot(),
+                robot.overhandShoot(),
                 robot.followPath(path1()),
                 robot.followPath(path2()),
                 robot.followPath(park()))

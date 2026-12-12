@@ -24,11 +24,10 @@ public class ShooterCommands {
 
      public static Command shootOverhand(Shooter shooter) {
         return Commands.runOnce(() -> {
-            if(shooter.getMode() == Shooter.Mode.OFF) shooter.enableShooter();
+            if(shooter.getMode() == Shooter.Mode.OFF) { shooter.enableShooter(); }
                 shooter.startUpServos();
                 Commands.waitMillis(OVERHAND_SHOOT_TIME);
                 shooter.adjustFixedRpm(SHOOTER_OVERHAND_RPM);
-                shooter.openGate();
         });
      }
 

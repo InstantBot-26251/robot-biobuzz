@@ -11,7 +11,7 @@ import com.seattlesolvers.solverslib.command.Commands;
 import org.firstinspires.ftc.teamcode.opmodes.Alliance;
 import org.firstinspires.ftc.teamcode.util.AutoFactory;
 
-@Autonomous(name = "Blue Alliance Close SP-C1")
+@Autonomous(name = "Blue Alliance Close SP Over-C1")
 public class Blue4ShootParkCloseOverhand extends AutoFactory {
 
     @Override
@@ -63,7 +63,7 @@ public class Blue4ShootParkCloseOverhand extends AutoFactory {
     protected Command createAutoSequence() {
         return Commands.sequence(
                 robot.enableShooter(),
-                robot.aimAndShoot(),
+                robot.overhandShoot(),
                 robot.followPath(path1()),
                 robot.followPath(path2()),
                 robot.followPath(park())
