@@ -165,6 +165,9 @@ public class RobotContainer extends Robot {
         gamepad2.getGamepadButton(GamepadKeys.Button.B)
                 .whenPressed(IntakeCommands.outtake(intake))
                 .whenReleased(IntakeCommands.stopIntake(intake));
+        gamepad2.getGamepadButton(GamepadKeys.Button.SQUARE)
+                .whenActive(IntakeCommands.runTransfer(shooter))
+                .whenInactive(IntakeCommands.stopTransfer(shooter));
     }
 
     private boolean aimHeld() {
