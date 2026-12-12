@@ -285,6 +285,10 @@ public class RobotContainer extends Robot {
                 chassis::stopFollower);
     }
 
+    public Command overShoot() {
+        return ShooterCommands.shootOverhand(shooter);
+    }
+
     private boolean readyToFire() {
         return aimSettled();
     }

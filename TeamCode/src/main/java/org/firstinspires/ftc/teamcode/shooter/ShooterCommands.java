@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.shooter;
 
 import com.seattlesolvers.solverslib.command.Command;
 import com.seattlesolvers.solverslib.command.Commands;
+import com.seattlesolvers.solverslib.command.WaitCommand;
 
 import java.util.function.BooleanSupplier;
 
@@ -29,6 +30,16 @@ public class ShooterCommands {
         return Commands.runOnce(shooter::stopServos, shooter);
     }
 
+     public static Command shootOverhand(Shooter shooter) {
+        return Commands.runOnce(() -> {
+            if(shooter.getMode() == Shooter.Mode.OFF) shooter.enableShooter();
+                shooter.startUpServos();
+                Commands.waitMillis(OVERHAND_SHOOT_TIME);
+                shooter.adjustFixedRpm(SHOOTER_OVERHAND_RPM);
+                shooter.openGate();
+        });
+     }
+
     public static Command shoot(Shooter shooter) {
         return Commands.runOnce(() -> {
             if (shooter.getMode() == Shooter.Mode.OFF) shooter.enableShooter();
@@ -36,6 +47,8 @@ public class ShooterCommands {
             shooter.openGate();
         }, shooter);
     }
+
+
 
     public static Command holdFixedRpm(Shooter shooter) {
         return Commands.runOnce(shooter::holdFixedRpm, shooter);

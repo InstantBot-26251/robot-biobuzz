@@ -49,6 +49,9 @@ public class ShooterConstants {
     public static double gatePositionUp = 0;
     public static double gatePositionDown = 1;
 
+    public static double SHOOTER_OVERHAND_RPM = 3000;
+    public static long OVERHAND_SHOOT_TIME = 2000;
+
     public static double toTicksPerSec(double rpm) {
         return (rpm / 60) * TICKS_PER_REVOLUTION;
     }

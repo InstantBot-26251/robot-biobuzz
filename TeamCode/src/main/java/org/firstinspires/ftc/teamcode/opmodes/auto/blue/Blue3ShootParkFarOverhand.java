@@ -11,8 +11,8 @@ import com.seattlesolvers.solverslib.command.Commands;
 import org.firstinspires.ftc.teamcode.opmodes.Alliance;
 import org.firstinspires.ftc.teamcode.util.AutoFactory;
 
-@Autonomous(name = "Blue Alliance Close SP-C1")
-public class Blue2ShootParkClose extends AutoFactory {
+@Autonomous(name = "Blue Alliance Far SP-C1")
+public class Blue3ShootParkFarOverhand extends AutoFactory {
 
     @Override
     protected Alliance getAlliance() {
@@ -28,11 +28,11 @@ public class Blue2ShootParkClose extends AutoFactory {
 
     private final PoseFactory poseFactory = PoseFactory.degrees().mirrorX(70.75).mirrorY(70.75);
 
-    private final Pose start = poseFactory.of(55.6115, 8.6476, -90);
-    private final Pose shootSpot = poseFactory.of(55.6115, 19, -90);
-    private final Pose point2 = poseFactory.of(32.2827, 19, 90);
-    private final Pose point3 = poseFactory.of(32.28, 93.08, 90.0023);
-    private final Pose point4 = poseFactory.of(13.6643, 93.0597, -179.9376);
+    private final Pose start = poseFactory.of(55.6115, 8.6476, 90);
+    private final Pose shootSpot = poseFactory.of(55.6115, 19, 90);
+    private final Pose point2 = poseFactory.of(32.2827, 19, -90);
+    private final Pose point3 = poseFactory.of(32.28, 119.08, -90.0016);
+    private final Pose point4 = poseFactory.of(13.6643, 121.554, -172.4298);
 
     public Path path1() {
         return Paths.line(start, shootSpot).constant(start);
@@ -63,8 +63,8 @@ public class Blue2ShootParkClose extends AutoFactory {
     protected Command createAutoSequence() {
         return Commands.sequence(
                 robot.enableShooter(),
-                robot.followPath(path1()),
                 robot.aimAndShoot(),
+                robot.followPath(path1()),
                 robot.followPath(path2()),
                 robot.followPath(park())
         );

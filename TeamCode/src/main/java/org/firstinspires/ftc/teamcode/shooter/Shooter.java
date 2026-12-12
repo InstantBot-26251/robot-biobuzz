@@ -183,6 +183,8 @@ public class Shooter extends SubsystemIF {
         mode = Mode.AUTO;
     }
 
+
+
     public void setOpenLoopPower(double power) {
         openLoopPower = power;
         mode = Mode.OPEN_LOOP;

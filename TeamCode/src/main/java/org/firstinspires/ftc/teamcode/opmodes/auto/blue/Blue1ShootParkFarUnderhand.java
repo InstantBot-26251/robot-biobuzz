@@ -12,7 +12,7 @@ import org.firstinspires.ftc.teamcode.opmodes.Alliance;
 import org.firstinspires.ftc.teamcode.util.AutoFactory;
 
 @Autonomous(name = "Blue Alliance Far SP-C1")
-public class Blue1ShootParkFar extends AutoFactory {
+public class Blue1ShootParkFarUnderhand extends AutoFactory {
 
     @Override
     protected Alliance getAlliance() {
