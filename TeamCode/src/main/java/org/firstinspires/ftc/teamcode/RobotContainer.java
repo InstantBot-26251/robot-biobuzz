@@ -145,8 +145,6 @@ public class RobotContainer extends Robot {
                 .whenReleased(ShooterCommands.disableShooter(shooter));
         new Trigger(() -> gamepad2.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER) > 0.2)
                 .whenActive(ShooterCommands.shoot(shooter))
-                .whenActive(ShooterCommands.openGate(shooter))
-                .whenInactive(ShooterCommands.closeGate(shooter))
                 .whenInactive(ShooterCommands.releaseShoot(shooter,
                         () -> gamepad2.getButton(GamepadKeys.Button.RIGHT_BUMPER)));
         new Trigger(() -> gamepad2.getTrigger(GamepadKeys.Trigger.LEFT_TRIGGER) > 0.2)

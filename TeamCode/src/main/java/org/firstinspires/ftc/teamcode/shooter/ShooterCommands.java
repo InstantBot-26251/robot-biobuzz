@@ -18,14 +18,6 @@ public class ShooterCommands {
         return Commands.runOnce(shooter::stopShooter, shooter);
     }
 
-    public static Command openGate(Shooter shooter) {
-        return Commands.runOnce(shooter::openGate, shooter);
-    }
-
-    public static Command closeGate(Shooter shooter) {
-        return Commands.runOnce(shooter::closeGate, shooter);
-    }
-
     public static Command disableShooterServo(Shooter shooter) {
         return Commands.runOnce(shooter::stopServos, shooter);
     }
@@ -44,7 +36,6 @@ public class ShooterCommands {
         return Commands.runOnce(() -> {
             if (shooter.getMode() == Shooter.Mode.OFF) shooter.enableShooter();
             shooter.startUpServos();
-            shooter.openGate();
         }, shooter);
     }
 

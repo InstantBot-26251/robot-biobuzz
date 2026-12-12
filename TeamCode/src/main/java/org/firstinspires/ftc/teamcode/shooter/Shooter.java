@@ -71,6 +71,8 @@ public class Shooter extends SubsystemIF {
     private boolean feedRequested = false;
     private boolean feeding = false;
     private boolean manualTransfer = false;
+    private boolean gatePositionInitialized = false;
+    private boolean gateIsOpen = false;
     private double lockedRpm = Double.NaN;
     private boolean usingDistance = false;
     private final ElapsedTime loopTimer = new ElapsedTime();
@@ -93,8 +95,8 @@ public class Shooter extends SubsystemIF {
         this.telemetry = telemetry;
         this.hardwareMap = hardwareMap;
 
-        rightGatePosition = gatePositionDown;
-        leftGatePosition = gatePositionDown;
+        rightGatePosition = rightGatePositionDown;
+        leftGatePosition = leftGatePositionDown;
 
         rightGateServo = hardwareMap.get(Servo.class, "rightGateServo");
         leftGateServo = hardwareMap.get(Servo.class, "leftGateServo");
@@ -144,10 +146,10 @@ public class Shooter extends SubsystemIF {
         transferServo.setDirection(DcMotorSimple.Direction.REVERSE);
         rightGateServo.setDirection(Servo.Direction.FORWARD);
         leftGateServo.setDirection(Servo.Direction.FORWARD);
-        rightGatePosition = gatePositionDown;
-        leftGatePosition = gatePositionDown;
-        rightGateServo.setPosition(rightGatePosition);
-        leftGateServo.setPosition(leftGatePosition);
+        manualTransfer = false;
+        feedRequested = false;
+        feeding = false;
+        updateGatePosition(false);
     }
 
     public void runTransfer() {
@@ -237,24 +239,20 @@ public class Shooter extends SubsystemIF {
         feedRequested = true;
     }
 
-    public void openGate() {
-        leftGatePosition = gatePositionUp;
-        rightGatePosition = gatePositionUp;
-        leftGateServo.setPosition(leftGatePosition);
-        rightGateServo.setPosition(rightGatePosition);
-    }
-
     public void stopShooter() {
         mode = Mode.OFF;
         feedRequested = false;
         feedOverride = false;
     }
 
-    public void closeGate() {
-        leftGatePosition = gatePositionDown;
-        rightGatePosition = gatePositionDown;
+    private void updateGatePosition(boolean shouldOpen) {
+        if (gatePositionInitialized && gateIsOpen == shouldOpen) return;
+        leftGatePosition = shouldOpen ? leftGatePositionUp : leftGatePositionDown;
+        rightGatePosition = shouldOpen ? rightGatePositionUp : rightGatePositionDown;
         leftGateServo.setPosition(leftGatePosition);
         rightGateServo.setPosition(rightGatePosition);
+        gateIsOpen = shouldOpen;
+        gatePositionInitialized = true;
     }
 
     public void stopServos() {
@@ -455,6 +453,7 @@ public class Shooter extends SubsystemIF {
         if (feeding && !feedForced) feedRequestTimer.reset();
         double servoPower = feeding ? (feedLatched ? VOLLEY_SERVO_POWER : SERVO_POWER) : 0;
         transferServo.setPower(manualTransfer ? SERVO_POWER : servoPower);
+        updateGatePosition(feedRequested && atTargetVelocity() && feedPermission.getAsBoolean());
 
         telemetry.addLine();
         telemetry.addData("Shooter Mode", fixedRpmHeld ? "FIXED RPM (left trigger)" : mode + (mode == Mode.AUTO ? (usingDistance ? " (Limelight)" : " (DEFAULT_RPM)") : ""));

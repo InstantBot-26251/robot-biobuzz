@@ -46,8 +46,10 @@ public class ShooterConstants {
     public static double VOLLEY_MAX_EXTRA_POWER = 0.05;
     public static double MANUAL_TRIM_STEP_RPM = 100;
     public enum VelocitySource { RIGHT, LEFT, AVERAGE }
-    public static double gatePositionUp = 0;
-    public static double gatePositionDown = 1;
+    public static double rightGatePositionUp = 1;
+    public static double rightGatePositionDown = 0;
+    public static double leftGatePositionUp = 0;
+    public static double leftGatePositionDown = 0.5;
 
     public static double SHOOTER_OVERHAND_RPM = 3000;
     public static long OVERHAND_SHOOT_TIME = 2000;
