@@ -68,7 +68,7 @@ public class Red4ShootParkCloseOverhand extends AutoFactory {
                 robot.enableShooter(),
                 Commands.waitMillis(2500),
                 robot.overhandShoot(),
-                Commands.waitMillis(6000),
+                Commands.waitMillis(10000),
                 robot.followPath(path1()),
                 robot.followPath(path2()),
                 robot.followPath(park())

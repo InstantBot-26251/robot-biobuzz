@@ -6,7 +6,7 @@ import com.bylazar.configurables.annotations.Configurable;
 public class ShooterConstants {
     public static double[] SHOT_DISTANCES_IN = {};
     public static double[] SHOT_RPMS = {};
-    public static double DEFAULT_RPM = 2900;
+    public static double DEFAULT_RPM = 2850;
     public static double SHOT_RPM_OFFSET = 40;
     public static double SHOOTER_LEFT_IN = 0;
     public static boolean MOVING_SHOTS = true;

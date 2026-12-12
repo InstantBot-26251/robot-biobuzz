@@ -4,7 +4,7 @@ import com.bylazar.configurables.annotations.Configurable;
 
 @Configurable
 public class AutoConstants {
-    public static double AUTO_SHOT_RPM = 0;
+    public static double AUTO_SHOT_RPM = 2850;
     public static double AUTO_RPM_OFFSET = 50;
     public static double SECOND_GROUP_EXTRA_RPM = -10;
     public static long TURN_WAIT_MS = 2000;
