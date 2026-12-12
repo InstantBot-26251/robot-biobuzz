@@ -29,7 +29,7 @@ public class Red3ShootParkFarOverhand extends AutoFactory {
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     private final Pose start = poseFactory.of(55.6115, 8.6476, 90);
-    private final Pose shootSpot = poseFactory.of(55.6115, 8.6476, 90);
+    private final Pose shootSpot = poseFactory.of(55.6115, 8.6475, 90);
     private final Pose point2 = poseFactory.of(32.2827, 19, -90);
     private final Pose point3 = poseFactory.of(32.28, 119.08, -90.0016);
     private final Pose point4 = poseFactory.of(13.6643, 121.554, -172.4298);

@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.shooter;
 
 import com.seattlesolvers.solverslib.command.Command;
 import com.seattlesolvers.solverslib.command.Commands;
+import com.seattlesolvers.solverslib.command.ConditionalCommand;
 import com.seattlesolvers.solverslib.command.WaitCommand;
 
 import java.util.function.BooleanSupplier;
@@ -23,12 +24,27 @@ public class ShooterCommands {
     }
 
      public static Command shootOverhand(Shooter shooter) {
-        return Commands.runOnce(() -> {
-            if(shooter.getMode() == Shooter.Mode.OFF) { shooter.enableShooter(); }
-                shooter.startUpServos();
-                Commands.waitMillis(OVERHAND_SHOOT_TIME);
-                shooter.adjustFixedRpm(SHOOTER_OVERHAND_RPM);
-        });
+        Command fire = Commands.sequence(
+                Commands.runOnce(shooter::startUpServos),
+                Commands.waitMillis(OVERHAND_SHOOT_TIME),
+                Commands.runOnce(shooter::stopShooter, shooter)
+        );
+         Command stopIfNotReady = Commands.runOnce(shooter::stopShooter, shooter);
+
+         return Commands.sequence(
+                 Commands.runOnce (() -> {
+                     shooter.setFixedAutoRpm(() -> SHOOTER_OVERHAND_RPM);
+                     if (shooter.getMode() ==  Shooter.Mode.OFF) {
+                        shooter.enableShooter();
+                     }
+                 }, shooter),
+                 Commands.race(
+                         Commands.waitUntil(shooter::atTargetVelocity),
+                         Commands.waitMillis(5000)
+                 ),
+
+                 new ConditionalCommand(fire, stopIfNotReady, shooter::atTargetVelocity)
+         );
      }
 
     public static Command shoot(Shooter shooter) {
